@@ -14,6 +14,7 @@
     ]
     ++ lib.forEach [
       /boot.nix
+      /claude.nix
       /environment.nix
       /fonts.nix
       /misc.nix

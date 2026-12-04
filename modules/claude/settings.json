@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "theme": "dark",
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "enabledPlugins": {
+    "pyright-lsp@claude-plugins-official": true
+  },
+  "permissions": {
+    "defaultMode": "auto",
+    "ask": [
+      "mcp__claude_ai_Google_Drive__share_file",
+      "mcp__claude_ai_Google_Drive__trash_file"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+		"excludedCommands": ["nix *", "nh *"],
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "*.github.com",
+        "*.githubusercontent.com",
+        "cache.nixos.org",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "registry.npmjs.org"
+      ]
+    }
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Single-user NixOS desktop. ~/.dotfiles is the flake that defines this whole system (host 'wayland'). Repos under github.com/konradroesler and hosts on my tailnet are mine."
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Activating a new system or home generation (nixos-rebuild switch/boot/test, nh os switch/boot/test, home-manager switch). Building is fine; switching is the user's job."
+    ]
+  }
+}

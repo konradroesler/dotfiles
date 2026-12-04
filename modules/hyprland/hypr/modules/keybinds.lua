@@ -19,6 +19,11 @@ hl.bind(
 	mainMod .. " + D",
 	hl.dsp.exec_cmd("rofi -show drun || pkill rofi")
 )
+-- Claude Code project picker (cw comes from modules/claude)
+hl.bind(
+	mainMod .. " + C",
+	hl.dsp.exec_cmd("foot -e cw")
+)
 
 -- Window management
 hl.bind(
