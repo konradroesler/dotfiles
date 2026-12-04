@@ -7,8 +7,11 @@
 }: {
   programs.firefox = {
     enable = true;
+    # Keep the profile in ~/.mozilla (home-manager 26.11 defaults to the XDG
+    # path below; moving means moving the profile folder by hand).
+    configPath = ".mozilla/firefox";
     # configPath = "${config.xdg.configHome}/mozilla/firefox";
-    package = pkgs.wrapFirefox pkgs.firefox-beta-unwrapped {
+    package = pkgs.wrapFirefox pkgs.firefox-unwrapped {
       extraPolicies = {
         CaptivePortal = false;
         DisableFirefoxStudies = true;
@@ -38,7 +41,7 @@
         id = 0;
         name = "konrad";
         isDefault = true;
-        extensions.packages = with inputs.firefox-addons.packages.${pkgs.system}; [
+        extensions.packages = with inputs.firefox-addons.packages.${pkgs.stdenv.hostPlatform.system}; [
           darkreader
           ublock-origin
           bitwarden

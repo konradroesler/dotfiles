@@ -1,11 +1,11 @@
 {
   config,
+  lib,
   pkgs,
   pkgs-unstable,
   ...
 }: let
-  # Out-of-store symlinks: versioned here, but still writable by Claude Code
-  # (/config, /plugin, effort changes) and live without a rebuild.
+  # Out-of-store symlinks: versioned here and live without a rebuild.
   # Do NOT use programs.claude-code.settings / .skills = ./dir for these:
   # they produce read-only store links.
   src = "/home/konrad/.dotfiles/modules/claude";
@@ -30,8 +30,21 @@ in {
     package = pkgs-unstable.claude-code;
   };
 
+  # settings.json is linked directly, not via home.file: Claude Code saves it
+  # (/effort, /model, /config) by writing a temp file next to the link's
+  # target, and home.file's chain of links puts that target in the read-only
+  # /nix/store. Runs after linkGeneration, which removes the old home.file link.
+  home.activation.claudeSettingsLink = lib.hm.dag.entryAfter ["linkGeneration"] ''
+    dest="$HOME/.claude/settings.json"
+    if [ -e "$dest" ] && [ ! -L "$dest" ]; then
+      warnEcho "$dest is a regular file; not replacing it with a link to ${src}/settings.json"
+    else
+      run mkdir -p "$HOME/.claude"
+      run ln -sfn "${src}/settings.json" "$dest"
+    fi
+  '';
+
   home.file = {
-    ".claude/settings.json".source = link "${src}/settings.json";
     ".claude/CLAUDE.md".source = link "${src}/CLAUDE.md";
     # Link skills one by one: ~/.claude/skills/synced/ belongs to claude.ai.
     ".claude/skills/nixos".source = link "${src}/skills/nixos";

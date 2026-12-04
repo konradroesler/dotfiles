@@ -6,7 +6,31 @@
     thunderbird
     vscode
     anki
-    texlive.combined.scheme-full
+    # Just what Anki's LaTeX note types \usepackage, plus dvisvgm/dvipng to
+    # render them (~180 MB instead of ~5 GiB for texliveFull). If a card
+    # reports a missing .sty file, add its package here.
+    (texliveBasic.withPackages (ps:
+      with ps; [
+        amsfonts
+        amsmath
+        amscls
+        mathtools
+        xkeyval
+        enumitem
+        cancel
+        mathabx
+        mathabx-type1
+        bbold
+        bbold-type1
+        bbm
+        bbm-macros
+        jknapltx
+        rsfs
+        mathalpha
+        cm-super
+        dvisvgm
+        dvipng
+      ]))
     # wallpaper daemon
     wpaperd
     librsvg

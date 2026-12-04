@@ -9,7 +9,7 @@ hl.bind(
 )
 hl.bind(
 	mainMod .. " + B",
-	hl.dsp.exec_cmd("firefox-beta")
+	hl.dsp.exec_cmd("firefox")
 )
 hl.bind(
 	mainMod .. " + E",

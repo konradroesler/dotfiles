@@ -1,26 +1,22 @@
 {
   config,
   pkgs,
-  pkgs-unstable,
   ...
 }: {
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-  environment.systemPackages =
-    (with pkgs; [
-      git
-      vim
-      vlc
-      tree
-      hyprpicker
-      bibata-cursors
-      # Copy paste in neovim
-      wl-clipboard
-      unzip
-    ])
-    ++ (with pkgs-unstable; [
-      hyprshot
-    ]);
+  environment.systemPackages = with pkgs; [
+    git
+    vim
+    vlc
+    tree
+    hyprpicker
+    hyprshot
+    bibata-cursors
+    # Copy paste in neovim
+    wl-clipboard
+    unzip
+  ];
 
   # creates a file in /etc/ with all installed packages
   environment.etc."current-system-packages".text = let

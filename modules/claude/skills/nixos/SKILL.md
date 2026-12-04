@@ -19,7 +19,7 @@ One flake, one host: `nixosConfigurations.wayland`. home-manager runs as a NixOS
 | Neovim | `modules/neovim/config/` (plain Lua, linked into place) |
 | Claude Code itself | `modules/claude/` (user) and `system/claude.nix` (managed, root-owned) |
 
-Module arguments available: `pkgs`, `pkgs-unstable` (nixos-unstable, unfree allowed), `inputs`, `config`, `lib`. System modules also get `username`, `homeDirectory`, `hostname`. Stable is nixos-26.05; use `pkgs-unstable` only when a newer version is actually needed.
+Module arguments available: `pkgs`, `pkgs-unstable` (nixos-unstable, unfree allowed), `inputs`, `config`, `lib`. System modules also get `username`, `homeDirectory`, `hostname`. Stable is nixos-26.11; use `pkgs-unstable` only when a newer version is actually needed.
 
 Look at an existing module of the same kind before writing a new one and match its style.
 
