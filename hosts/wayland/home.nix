@@ -1,9 +1,4 @@
-{
-  lib,
-  username,
-  homeDirectory,
-  ...
-}: {
+{lib, ...}: {
   imports = lib.forEach [
     /claude
     /fastfetch
@@ -26,8 +21,8 @@
     /zsh
   ] (x: ./. + "/../../modules" + x);
 
-  home.username = username;
-  home.homeDirectory = lib.mkForce homeDirectory;
+  # home.username / home.homeDirectory come from users.users.<name> via the
+  # NixOS home-manager module.
   home.stateVersion = "24.05";
 
   # Let home manager install and manage itself

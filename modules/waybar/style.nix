@@ -1,4 +1,4 @@
-{...}: let
+_: let
   custom = {
     font = "FiraCode Nerd Font";
     font_size = "18px";

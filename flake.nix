@@ -14,15 +14,9 @@
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    spicetify-nix = {
-      url = "github:gerg-l/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = {
-    self,
     nixpkgs,
     home-manager,
     nixpkgs-unstable,
@@ -33,8 +27,7 @@
     createNixosConfiguration = {
       system,
       username,
-      homeDirectory,
-      hostname ? null,
+      hostname,
       modules ? [],
       includeHomeManager ? true,
     }: let
@@ -46,35 +39,26 @@
       nixosSystem {
         inherit system;
         specialArgs = {
-          inherit inputs pkgs-unstable system username homeDirectory hostname;
+          inherit inputs pkgs-unstable system username hostname;
         };
         modules =
-          [
-            ./hosts/${hostname}/configuration.nix
-            {networking.hostName = hostname;}
-          ]
-          ++ (
-            if includeHomeManager
-            then [
-              home-manager.nixosModules.home-manager
-              {
-                home-manager = {
-                  useUserPackages = true;
-                  useGlobalPkgs = false;
-                  extraSpecialArgs = {
-                    inherit inputs pkgs-unstable;
-                  };
-                  users."${username}" = import ./hosts/${hostname}/home.nix {
-                    inputs = inputs;
-                    lib = nixpkgs.lib; # not sure if this is elegant
-                    inherit username homeDirectory;
-                  };
-                  backupFileExtension = "backup";
+          [./hosts/${hostname}/configuration.nix]
+          ++ nixpkgs.lib.optionals includeHomeManager [
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useUserPackages = true;
+                # Share the system's pkgs (and its allowUnfree) instead of
+                # evaluating a second nixpkgs for home-manager.
+                useGlobalPkgs = true;
+                extraSpecialArgs = {
+                  inherit inputs pkgs-unstable username;
                 };
-              }
-            ]
-            else []
-          )
+                users.${username} = ./hosts/${hostname}/home.nix;
+                backupFileExtension = "backup";
+              };
+            }
+          ]
           ++ modules;
       };
   in {
@@ -82,9 +66,10 @@
       wayland = createNixosConfiguration {
         system = "x86_64-linux";
         username = "konrad";
-        homeDirectory = "/home/konrad/";
         hostname = "wayland";
       };
     };
+
+    formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
   };
 }

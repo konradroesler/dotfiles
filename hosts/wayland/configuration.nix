@@ -30,13 +30,12 @@
       /system.nix
       # /virtualisation.nix
       /wayland.nix
-      /xserver.nix
+      /greetd.nix
     ] (x: ./. + "../../../system" + x);
 
   users.users.${username} = {
     isNormalUser = true;
     description = username;
-    initialPassword = "123";
     shell = pkgs.zsh;
     extraGroups = ["networkmanager" "wheel"];
   };

@@ -34,6 +34,7 @@ Look at an existing module of the same kind before writing a new one and match i
    Then tell the user to run `nh os switch` themselves. Activating a generation is their call.
 4. Format Nix with `nix fmt` if a formatter is configured, otherwise `nix run nixpkgs#alejandra -- <files>` (the repo uses alejandra style).
 5. `nix flake update <input>` changes `flake.lock` for that input only. Don't update all inputs unless asked.
+6. **Run `nix` / `nh` as standalone commands** with absolute paths (`nix eval /home/konrad/.dotfiles#…`), not chained after `cd … &&`. Only commands that *start* with `nix`/`nh` are excluded from the Bash sandbox; inside it, nix fails (no daemon socket, `~/.cache/nix` read-only, `.gitmodules` masked).
 
 ## Checking what's available
 

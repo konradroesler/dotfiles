@@ -50,7 +50,7 @@ hl.bind(
 )
 hl.bind(
 	mainMod .. " + T",
-	hl.dsp.exec_cmd("toggle_oppacity")
+	hl.dsp.exec_cmd("toggle_opacity")
 )
 hl.bind(
 	mainMod .. " + SHIFT + B",
