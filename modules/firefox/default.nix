@@ -70,6 +70,11 @@
           "browser.sessionstore.resume_from_crash" = true;
           "browser.sessionstore.resume_session_once" = true;
           "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+          # userChrome.css targets the classic UI. Firefox 161 defaults to the
+          # "Nova" redesign (overrides the toolbar/urlbar styling) and the
+          # revamped sidebar (new panel header = gap above Sidebery).
+          "browser.nova.enabled" = false;
+          "sidebar.revamp" = false;
           "browser.tabs.drawInTitlebar" = true;
           "svg.context-properties.content.enabled" = true;
           "general.smoothScroll" = true;
