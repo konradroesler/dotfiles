@@ -18,4 +18,4 @@ hyprland/
 └── hyprlock.nix
 ```
 
-As of the 26.05 stable release, only the hyprland config supports lua.
+Only the Hyprland config is Lua; hyprlock (0.9.x) still uses `hyprlock.conf`.

@@ -234,11 +234,6 @@ hl.bind(
 ------------------------------------------------------------
 
 hl.bind(
-	"XF86AudioMute",
-	hl.dsp.exec_cmd("pamixer -t")
-)
-
-hl.bind(
 	"XF86AudioPlay",
 	hl.dsp.exec_cmd("playerctl play-pause")
 )

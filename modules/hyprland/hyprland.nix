@@ -24,7 +24,8 @@ in {
     xwayland.enable = true;
     systemd.enable = true;
     configType = "lua";
-    # Unstable feature only as of 26.05
+    # Since Home Manager 26.11, extraLuaFiles could replace the
+    # xdg.configFile entries below.
     # extraLuaFiles = {
     #  "config" = {
     #    content = ./config/hyprland.lua;

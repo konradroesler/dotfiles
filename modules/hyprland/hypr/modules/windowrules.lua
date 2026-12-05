@@ -92,16 +92,3 @@ hl.window_rule({
 	match = { title = "^File Operation Progress$" },
 	float = true,
 })
-
-------------------------------------------------------------
--- XWayland video bridge
-------------------------------------------------------------
-
-hl.window_rule({
-	match = { class = "^(xwaylandvideobridge)$" },
-	opacity = "0.0 override",
-	no_anim = true,
-	no_initial_focus = true,
-	max_size = { 1, 1 },
-	no_blur = true,
-})
