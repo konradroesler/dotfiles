@@ -10,6 +10,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Claude Desktop: Anthropic's official .deb repackaged for NixOS.
+    claude-desktop = {
+      url = "github:Beammzz/Claude-Nixos";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     firefox-addons = {
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";

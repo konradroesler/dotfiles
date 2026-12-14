@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "claude-desktop": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796825326,
+        "narHash": "sha256-mTKVJebB3X+m6PZShSBeCQjY+Yq2dUqEGq/8Q8JBkoM=",
+        "owner": "Beammzz",
+        "repo": "Claude-Nixos",
+        "rev": "17a35291efc6ca7df86e7d2d85c75d963f617a68",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Beammzz",
+        "repo": "Claude-Nixos",
+        "type": "github"
+      }
+    },
     "firefox-addons": {
       "inputs": {
         "nixpkgs": [
@@ -77,6 +97,7 @@
     },
     "root": {
       "inputs": {
+        "claude-desktop": "claude-desktop",
         "firefox-addons": "firefox-addons",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",

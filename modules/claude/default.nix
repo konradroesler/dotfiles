@@ -3,6 +3,7 @@
   lib,
   pkgs,
   pkgs-unstable,
+  inputs,
   ...
 }: let
   # Out-of-store symlinks: versioned here and live without a rebuild.
@@ -24,6 +25,17 @@
       exec tmux new-session -A -s "$name" -c "$dir" claude
     fi
   '';
+
+  # Desktop app. Its Code tab normally downloads its own claude binary into
+  # ~/.config/Claude/claude-code/; the flake patches in CLAUDE_CODE_LOCAL_BINARY
+  # so it runs the same claude-code as the CLI instead. Both then read the same
+  # ~/.claude/{settings.json,CLAUDE.md,skills} and /etc/claude-code managed
+  # settings. No keyring: like the CLI's ~/.claude/.credentials.json, the app's
+  # login stays in a user-only file (~/.config/Claude), Electron's "basic" store.
+  claude-desktop = inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop.override {
+    claude-code = config.programs.claude-code.finalPackage;
+    commandLineArgs = "--password-store=basic";
+  };
 in {
   programs.claude-code = {
     enable = true;
@@ -52,6 +64,7 @@ in {
 
   home.packages = [
     cw
+    claude-desktop
     pkgs-unstable.gh
   ];
 }
