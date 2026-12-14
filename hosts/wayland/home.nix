@@ -14,6 +14,7 @@
     /rofi
     /starship
     /swaync
+    /theme
     /tmux
     /waybar
     /wpaperd
