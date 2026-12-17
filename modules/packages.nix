@@ -36,5 +36,12 @@
     librsvg
     # nmtui with a readable colorscheme
     (writeShellScriptBin "ncnm" (builtins.readFile ../scripts/ncnm.sh))
+    # `wifi` opens ncnm; `wifi <cmd> ...` runs `nmcli device wifi <cmd> ...`
+    (writeShellScriptBin "wifi" ''
+      if [ $# -eq 0 ]; then
+        exec ncnm
+      fi
+      exec nmcli device wifi "$@"
+    '')
   ];
 }
