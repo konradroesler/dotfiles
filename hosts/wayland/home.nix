@@ -1,6 +1,7 @@
 {lib, ...}: {
   imports = lib.forEach [
     /claude
+    /direnv
     /fastfetch
     /firefox
     /foot

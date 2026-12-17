@@ -37,7 +37,7 @@
     isNormalUser = true;
     description = username;
     shell = pkgs.zsh;
-    extraGroups = ["networkmanager" "wheel"];
+    extraGroups = ["networkmanager" "wheel" "kvm"];
   };
 
   nixpkgs.config.allowUnfree = true;
