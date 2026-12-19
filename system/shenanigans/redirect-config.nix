@@ -20,6 +20,10 @@ in {
 
   services.caddy = {
     enable = true;
+    # Loopback only: tailscale serve already holds :443 on the tailnet address.
+    globalConfig = ''
+      default_bind 127.0.0.1 [::1]
+    '';
     virtualHosts."youtube.com" = {
       serverAliases = builtins.tail domains;
       extraConfig = ''
