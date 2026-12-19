@@ -8,7 +8,16 @@
     "defaultMode": "auto"
   },
   "enabledPlugins": {
-    "pyright-lsp@claude-plugins-official": true
+    "pyright-lsp@claude-plugins-official": true,
+    "claude-code-wakatime@wakatime": true
+  },
+  "extraKnownMarketplaces": {
+    "wakatime": {
+      "source": {
+        "source": "github",
+        "repo": "wakatime/claude-code-wakatime"
+      }
+    }
   },
   "sandbox": {
     "enabled": true,
@@ -34,6 +43,10 @@
       "effortLevel": "medium"
     }
   },
+  "voice": {
+    "enabled": false,
+    "mode": "hold"
+  },
   "theme": "dark",
   "autoMode": {
     "soft_deny": [
@@ -44,5 +57,6 @@
       "$defaults",
       "Single-user NixOS desktop. ~/.dotfiles is the flake that defines this whole system (host 'wayland'). Repos under github.com/konradroesler and hosts on my tailnet are mine."
     ]
-  }
+  },
+  "voiceEnabled": false
 }

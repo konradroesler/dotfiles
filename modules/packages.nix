@@ -3,6 +3,7 @@
     cliphist # clip board manager
     poweralertd # power notifications
     p7zip
+    wakatime-cli # used by vim-wakatime and the claude-code-wakatime plugin
     thunderbird
     vscode
     anki
