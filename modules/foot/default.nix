@@ -20,6 +20,9 @@
         beam-thickness = "2";
         underline-thickness = "2";
       };
+      scrollback = {
+        multiplier = 4.5; # lines per wheel step (default 3.0)
+      };
       colors-dark = import ./kanagawa.nix;
       tweak = {
         font-monospace-warn = "no";

@@ -21,7 +21,13 @@
           set -g @catppuccin_date_time "%H:%M"
         '';
       }
-      tmuxPlugins.better-mouse-mode
+      {
+        plugin = tmuxPlugins.better-mouse-mode;
+        extraConfig = ''
+          # Lines per wheel step (default 3)
+          set -g @scroll-speed-num-lines-per-scroll 8
+        '';
+      }
     ];
     extraConfig = ''
       # https://old.reddit.com/r/tmux/comments/mesrci/tmux_2_doesnt_seem_to_use_256_colors/
