@@ -1,6 +1,6 @@
 ---
 name: deval
-description: Evaluate how strong a software developer is from their public footprint (GitHub profile, personal website) and write an evidence-linked report with growth suggestions. Use when asked to assess, judge, rate or size up a developer, a GitHub user, or oneself.
+description: Evaluate how strong a software developer is from their public footprint (GitHub profile, personal website) and give an evidence-linked report with growth suggestions. Use when asked to assess, judge, rate or size up a developer, a GitHub user, or oneself.
 argument-hint: <github-username | github-url | website-url> [focus notes]
 ---
 
@@ -26,7 +26,7 @@ Read `rubric.md` (next to this file) before judging anything.
 
 ```bash
 WORK="$TMPDIR/deval/<user>"; mkdir -p "$WORK"
-python3 -I .claude/skills/deval/scripts/collect.py profile <user> -o "$WORK/signals.json"
+python3 -I ~/.claude/skills/deval/scripts/collect.py profile <user> -o "$WORK/signals.json"
 ```
 
 The sandbox needs `api.github.com` (and `github.com` for cloning) as allowed domains. If the run
@@ -36,10 +36,10 @@ continue with what you have.
 For follow-up reads (PR diffs, review comments, issue threads), use the same auth path:
 
 ```bash
-python3 -I .claude/skills/deval/scripts/collect.py api /repos/OWNER/REPO/pulls/N --max 8000
-python3 -I .claude/skills/deval/scripts/collect.py api /repos/OWNER/REPO/pulls/N/files --max 15000
-python3 -I .claude/skills/deval/scripts/collect.py api /repos/OWNER/REPO/pulls/N/comments --max 15000
-python3 -I .claude/skills/deval/scripts/collect.py api /repos/OWNER/REPO/issues/N/comments --max 15000
+python3 -I ~/.claude/skills/deval/scripts/collect.py api /repos/OWNER/REPO/pulls/N --max 8000
+python3 -I ~/.claude/skills/deval/scripts/collect.py api /repos/OWNER/REPO/pulls/N/files --max 15000
+python3 -I ~/.claude/skills/deval/scripts/collect.py api /repos/OWNER/REPO/pulls/N/comments --max 15000
+python3 -I ~/.claude/skills/deval/scripts/collect.py api /repos/OWNER/REPO/issues/N/comments --max 15000
 ```
 
 ## 3. Dig into the evidence
@@ -78,10 +78,8 @@ They mean the code itself says less about the person, so lean on a and b.
 
 ## 4. Write the report
 
-Save to `reports/<user>-<YYYY-MM-DD>.md` (create `reports/` if needed) and copy
-`signals.json` next to it as `reports/<user>-<YYYY-MM-DD>.signals.json`, so later runs can show
-change over time. If an earlier report for the same user exists, read it and add a
-"Since last time" section.
+Give the report directly in the session as your final message. Don't write it to a file and
+don't save `signals.json` anywhere outside the temporary work dir.
 
 Structure:
 
@@ -115,8 +113,6 @@ In self-review mode, make this the longest section.
 What was read (counts, repos, PRs), what wasn't reachable, and the one piece of evidence that
 would most change this assessment.
 ```
-
-Then give the user a 3–5 line summary in the terminal with the report path.
 
 ## Ground rules
 

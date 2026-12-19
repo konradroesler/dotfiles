@@ -60,6 +60,7 @@ in {
     ".claude/CLAUDE.md".source = link "${src}/CLAUDE.md";
     # Link skills one by one: ~/.claude/skills/synced/ belongs to claude.ai.
     ".claude/skills/nixos".source = link "${src}/skills/nixos";
+    ".claude/skills/deval".source = link "${src}/skills/deval";
   };
 
   home.packages = [
