@@ -1,6 +1,48 @@
 @namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
 /* # Configuration */
 
+/* ## Nova -> classic palette
+   Firefox 162 locks the "Nova" redesign on. It swaps the plain grey
+   palette for a violet/orange gradient, translucent toolbars and
+   violet-tinted text/icons. Pin the tokens back to the classic values
+   (from tokens-platform.css, @layer tokens-browser-theme). */
+:root {
+  --toolbox-background-gradient: none !important;
+  --toolbox-background-image: none !important;
+
+  --toolbox-background-color: light-dark(rgb(234, 234, 237), #1c1b22) !important;
+  --toolbox-background-color-inactive: var(--toolbox-background-color) !important;
+  --toolbox-text-color: light-dark(#15141a, #fbfbfe) !important;
+  --toolbar-background-color: light-dark(#f9f9fb, rgb(43, 42, 51)) !important;
+  --toolbar-text-color: light-dark(#15141a, #fbfbfe) !important;
+  --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+
+  --toolbar-field-background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3)) !important;
+  --toolbar-field-background-color-focus: light-dark(white, rgb(66, 65, 77)) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-text-color: light-dark(#15141a, #fbfbfe) !important;
+  --toolbar-field-text-color-focus: light-dark(black, #fbfbfe) !important;
+
+  --toolbarbutton-background-color-hover: color-mix(in srgb, currentColor 17%, transparent) !important;
+  --toolbarbutton-background-color-active: color-mix(in srgb, currentColor 30%, transparent) !important;
+  --toolbarbutton-icon-fill: light-dark(color-mix(in srgb, currentColor 69%, transparent), currentColor) !important;
+  --toolbarbutton-icon-fill-attention: light-dark(#0061e0, #00ddff) !important;
+
+  --color-accent-primary: light-dark(#0061e0, #00ddff) !important;
+  --color-accent-primary-hover: light-dark(#0250bb, #80ebff) !important;
+  --color-accent-primary-active: light-dark(#053e94, #aaf2ff) !important;
+  --focus-outline-color: light-dark(#0061e0, #00ddff) !important;
+
+  --button-background-color-hover: light-dark(rgba(207, 207, 216, 0.66), rgba(207, 207, 216, 0.2)) !important;
+  --button-background-color-active: light-dark(rgb(207, 207, 216), rgba(207, 207, 216, 0.4)) !important;
+  --button-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+
+  --panel-background-color: light-dark(white, rgb(66, 65, 77)) !important;
+  --panel-text-color: light-dark(black, rgb(251, 251, 254)) !important;
+  --popup-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
+  --chrome-content-separator-color: light-dark(rgb(204, 204, 204), hsl(240, 5%, 5%)) !important;
+}
+
 /* ## Sidebery */
 #sidebar-box[sidebarcommand="_3c078156-979c-498b-8990-85f7987dd929_-sidebar-action"] #sidebar-header {
   visibility: collapse;
@@ -133,7 +175,8 @@ findbar {
 .titlebar-buttonbox-container{ display:none }
 
 /* ### Url Bar  */
-#urlbar-input-container {
+#urlbar-input-container,
+#urlbar .urlbar-input-container {
   border: 1px solid rgba(0, 0, 0, 0) !important;
 }
 
@@ -147,7 +190,8 @@ findbar {
   top: 0 !important;
 }
 
-#urlbar[focused='true'] > #urlbar-background {
+#urlbar[focused] > #urlbar-background,
+#urlbar[focused] > .urlbar-background {
   box-shadow: none !important;
 }
 
